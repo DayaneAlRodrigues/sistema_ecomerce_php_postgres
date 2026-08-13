@@ -1,14 +1,5 @@
 <?php
-$host = 'localhost';   //'127.0.0.1'; // localhost
-$port = '5432';
-$dbname = 'postgres';
-$user = 'postgres';
-$password = 'postgres';
-
-$connString = "host='{$host}' port='{$port}' dbname='{$dbname}' 
-user='{$user}' password='{$password}'";
-
-$conection = pg_connect($connString);
+require_once 'conection.php';
 $sql = "INSERT INTO categorias
     (id, nome, descricao, criado_em)
     VALUES(nextval('categorias_id_seq'::regclass), 

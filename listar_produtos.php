@@ -17,16 +17,14 @@ if (!$result) {
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Lista de Produtos</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body class="bg-light">
@@ -49,112 +47,101 @@ if (!$result) {
                                 </p>
                             </div>
 
-                            <a
-                                href="form_produto.php"
-                                class="btn btn-primary"
-                            >
+                            <a href="form_produto.php" class="btn btn-primary">
                                 Novo Produto
                             </a>
 
 
                         </div>
 
-                            <div class="table-responsive">
+                        <div class="table-responsive">
 
-                                <table class="table table-hover align-middle">
+                            <table class="table table-hover align-middle">
 
-                                    <thead class="table-light">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nome</th>
+                                        <th>Código</th>
+                                        <th>Categoria</th>
+                                        <th>Preço</th>
+                                        <th>Estoque</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <?php while ($row = pg_fetch_assoc($result)): ?>
+
                                         <tr>
-                                            <th>ID</th>
-                                            <th>Nome</th>
-                                            <th>Código</th>
-                                            <th>Categoria</th>
-                                            <th>Preço</th>
-                                            <th>Estoque</th>
-                                            <th>Status</th>
-                                            <th>Ações</th>
+
+                                            <td>
+                                                <?= $row['id'] ?>
+                                            </td>
+
+                                            <td>
+                                                <strong>
+                                                    <?= htmlspecialchars($row['nome']) ?>
+                                                </strong>
+                                            </td>
+
+                                            <td>
+                                                <?= htmlspecialchars($row['sku']) ?>
+                                            </td>
+
+                                            <td>
+                                                <?= htmlspecialchars($row['categoria'] ?? 'Sem categoria') ?>
+                                            </td>
+
+                                            <td>
+                                                R$
+                                                <?= number_format(
+                                                    (float) $row['preco'],
+                                                    2,
+                                                    ',',
+                                                    '.'
+                                                ) ?>
+                                            </td>
+
+                                            <td>
+                                                <?= $row['estoque'] ?>
+                                            </td>
+
+                                            <td>
+                                                <?php if ($row['ativo'] === 't'): ?>
+                                                    <span class="badge bg-success">Ativo</span>
+                                                <?php else: ?>
+                                                    <span class="badge bg-secondary">Inativo</span>
+                                                <?php endif; ?>
+                                            </td>
+
+                                            <td>
+                                                <span><a href="form_update_produto.php?id=<?= $row['id'] ?>"
+                                                        class="btn btn-warning btn-sm">
+
+                                                        Atualizar
+                                                    </a>
+                                                </span>
+                                                <span><a href="excluir_produto.php?id=<?= $row['id'] ?>"
+                                                        class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('Tem certeza que deseja apagar este produto?');">
+
+                                                        Deletar
+                                                    </a>
+                                                </span>
+                                            </td>
+
                                         </tr>
-                                    </thead>
 
-                                    <tbody>
+                                    <?php endwhile; ?>
 
-                                        <?php while ($row = pg_fetch_assoc($result)): ?>
+                                </tbody>
 
-                                            <tr>
+                            </table>
 
-                                                <td>
-                                                    <?= $row['id'] ?>
-                                                </td>
-
-                                                <td>
-                                                    <strong>
-                                                        <?= htmlspecialchars($row['nome']) ?>
-                                                    </strong>
-                                                </td>
-
-                                                <td>
-                                                    <?= htmlspecialchars($row['sku']) ?>
-                                                </td>
-
-                                                <td>
-                                                    <?= htmlspecialchars($row['categoria'] ?? 'Sem categoria') ?>
-                                                </td>
-
-                                                <td>
-                                                    R$
-                                                    <?= number_format(
-                                                        (float) $row['preco'],
-                                                        2,
-                                                        ',',
-                                                        '.'
-                                                    ) ?>
-                                                </td>
-
-                                                <td>
-                                                    <?= $row['estoque'] ?>
-                                                </td>
-
-                                                <td>
-
-                                                    <?php if ($row['ativo'] == true): ?>
-
-                                                        <span class="badge bg-success">
-                                                            Ativo
-                                                        </span>
-
-                                                    <?php else: ?>
-
-                                                        <span class="badge bg-secondary">
-                                                            Inativo
-                                                        </span>
-
-                                                    <?php endif; ?>
-
-                                                </td>
-
-                                                <td>
-                                                        <span><a href="form_update_produto.php?id=<?= $row['id'] ?>" class="btn btn-warning btn-sm">
-                            
-                                                             Atualizar
-                                                        </a>
-                                                        </span>
-                                                        <span><a href="excluir_produto.php?id=<?= $row['id'] ?>" class="btn btn-danger btn-sm"
-                                                         onclick="return confirm('Tem certeza que deseja apagar este produto?');">
-                            
-                                                             Deletar
-                                                        </a>
-                                                        </span>
-                                                </td>
-
-                                            </tr>
-
-                                        <?php endwhile; ?>
-
-                                    </tbody>
-
-                                </table>
-
-                            </div>
+                        </div>
 
                     </div>
 
@@ -166,4 +153,5 @@ if (!$result) {
     </div>
 
 </body>
+
 </html>
