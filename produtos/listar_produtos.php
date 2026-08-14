@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once 'conection.php';
+require_once '../conection.php';
 
 $sql = "SELECT produtos.id, produtos.nome, produtos.sku,  categorias.nome as categoria,
 produtos.preco, produtos.estoque, produtos.ativo, produtos.criado_em FROM produtos INNER JOIN categorias ON categorias.id= produtos.categoria_id 

@@ -9,7 +9,7 @@ sistema_ecommerce/
 │   ├── cadastro_cliente.php          ← Processa o cadastro
 │   ├── form_cliente.php              ← Formulário de cadastro
 │   ├── listar_clientes.php           ← Lista os clientes
-│   ├── form_update_cliente.html      ← Formulário de atualização
+│   ├── form_update_cliente.php       ← Formulário de atualização
 │   ├── update_cliente.php            ← Processa a atualização
 │   └── excluir_cliente.php           ← Exclui o cliente
 │

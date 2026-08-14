@@ -1,5 +1,5 @@
 <?php
-require_once 'conection.php';
+require_once '../conection.php';
 $sql = "INSERT INTO categorias
     (id, nome, descricao, criado_em)
     VALUES(nextval('categorias_id_seq'::regclass), 

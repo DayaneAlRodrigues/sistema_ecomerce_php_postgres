@@ -1,5 +1,5 @@
 <?php
-    require_once 'conection.php';
+    require_once '../conection.php';
 
     if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
         die("ID do produto inválido.");

@@ -1,5 +1,5 @@
 <?php
-    require_once 'conection.php';
+    require_once '../conection.php';
 
     $sql = "SELECT id, nome FROM categorias ORDER BY nome ASC";
     $result = pg_query($conection, $sql);

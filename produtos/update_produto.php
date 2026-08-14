@@ -1,5 +1,5 @@
 <?php
-require_once 'conection.php';
+require_once '../conection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$result) {
         die("Erro ao alterar o produto: " . pg_last_error($conection));
     } else {
-        header("Location:http://localhost:8080/sistema_ecomerce_php_postgres/produtos/listar_produtos.php");
+        header("Location:http://localhost/sistema_ecomerce_php_postgres/produtos/listar_produtos.php");
         exit;
     }
 }

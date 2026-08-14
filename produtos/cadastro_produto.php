@@ -1,6 +1,6 @@
 <?php
 
-require_once 'conection.php';
+require_once '../conection.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $categoria_id = $_POST['categoria_id'] ?? null;
