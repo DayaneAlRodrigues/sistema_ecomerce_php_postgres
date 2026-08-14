@@ -41,7 +41,7 @@ $result_insert_endereco = pg_query_params($conection, $sqlEndereco, $paramsEnder
 if (!$result_insert_endereco) {
     die("Erro ao cadastrar o endereço do cliente: " . pg_last_error($conection));
 }else {
-    header("Location:http://localhost:8080/sistema_ecomerce_php_postgres/listar_clientes.php");
+    header("Location:http://localhost:8080/sistema_ecomerce_php_postgres/clientes/listar_clientes.php");
         exit;
 }
 ?>

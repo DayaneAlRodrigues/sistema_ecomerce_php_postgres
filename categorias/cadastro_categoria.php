@@ -12,6 +12,8 @@ if (!$result) {
     echo "Ocorreu um erro.\n";
 }
 else{
-    echo "Dados inseridos com sucesso!!!.\n";
+    header("Location:http://localhost:8080/sistema_ecomerce_php_postgres/categorias/listar_categorias.php");
+        exit;
 }
+
 ?>

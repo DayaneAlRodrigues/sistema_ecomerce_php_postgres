@@ -3,30 +3,42 @@ Praticando conexão e crud com o banco de forma dinâmica
 
 sistema_ecommerce/
 │
-├── index.php                  ← página inicial/dashboard
+├── index.php                         ← Página inicial / Dashboard
 │
 ├── clientes/
-│   ├── cadastro_cliente.php
-│   ├── form_cliente.php
-│   ├── listar_clientes.php
-│   └── excluir_cliente.php
+│   ├── cadastro_cliente.php          ← Processa o cadastro
+│   ├── form_cliente.php              ← Formulário de cadastro
+│   ├── listar_clientes.php           ← Lista os clientes
+│   ├── form_update_cliente.html      ← Formulário de atualização
+│   ├── update_cliente.php            ← Processa a atualização
+│   └── excluir_cliente.php           ← Exclui o cliente
 │
 ├── produtos/
-│   ├── cadastro_produto.php
-│   ├── form_produto.php
-│   ├── listar_produtos.php
-│   └── excluir_produto.php
+│   ├── cadastro_produto.php          ← Processa o cadastro
+│   ├── form_produto.php              ← Formulário de cadastro
+│   ├── listar_produtos.php           ← Lista os produtos
+│   ├── form_update_produto.php       ← Formulário de atualização
+│   ├── update_produto.php             ← Processa a atualização
+│   └── excluir_produto.php            ← Exclui o produto
+│
+├── categorias/
+│   ├── cadastro_categoria.php        ← Processa o cadastro
+│   ├── form_categoria.php            ← Formulário de cadastro
+│   ├── listar_categorias.php         ← Lista as categorias
+│   ├── form_update_categoria.html    ← Formulário de atualização
+│   ├── update_categoria.php          ← Processa a atualização
+│   └── excluir_categoria.php         ← Exclui a categoria
 │
 ├── pedidos/
-│   ├── cadastro_pedido.php
-│   ├── form_pedido.php
-│   ├── listar_pedidos.php
-│   └── visualizar_pedido.php
+│   ├── cadastro_pedido.php            ← Processa o cadastro
+│   ├── form_pedido.php                ← Formulário de pedido
+│   ├── listar_pedidos.php             ← Lista os pedidos
+│   └── cancelar_pedido.php            ← Cancela o pedido
 │
 ├── database/
-│   └── schema.sql
+│   └── schema.sql                     ← Estrutura do banco de dados
 │
-├── conection.php
-├── .env
-├── .env.example
-└── .gitignore
+├── conection.php                      ← Conexão com PostgreSQL
+├── .env                               ← Configurações locais (não versionada)
+├── .env.example                       ← Exemplo das variáveis de ambiente
+└── .gitignore                         ← Arquivos ignorados pelo Git

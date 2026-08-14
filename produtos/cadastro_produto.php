@@ -22,7 +22,7 @@ $result = pg_query($conection, $sql);
 if (!$result) {
     echo "Ocorreu um erro.\n";
 } else {
-    header("Location:http://localhost/sistema_ecomerce_php_postgres/listar_produtos.php");
+    header("Location:http://localhost/sistema_ecomerce_php_postgres/produtos/listar_produtos.php");
     exit;
 }
 }

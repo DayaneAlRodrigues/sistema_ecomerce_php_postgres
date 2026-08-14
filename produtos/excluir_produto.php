@@ -13,7 +13,7 @@
     if(!$result){
         die("Erro ao deletar o produto: " . pg_last_error($conection));
     }else {
-        header("Location:http://localhost/sistema_ecomerce_php_postgres/listar_produtos.php");
+        header("Location:http://localhost/sistema_ecomerce_php_postgres/produtos/listar_produtos.php");
         exit;
     }
 
