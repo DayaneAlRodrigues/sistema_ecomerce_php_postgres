@@ -12,7 +12,7 @@ if (!$result) {
     echo "Ocorreu um erro.\n";
 }
 else{
-    header("Location:http://localhost:8080/sistema_ecomerce_php_postgres/categorias/listar_categorias.php");
+    header("Location:http://localhost/sistema_ecomerce_php_postgres/categorias/listar_categorias.php");
         exit;
 }
 
